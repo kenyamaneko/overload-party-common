@@ -168,7 +168,7 @@ jobs:
           json-path: go-test-unit-extra.json
           title: ${{ inputs.extra-test-module-dir }} 単体テスト結果
           module-dir: ${{ inputs.extra-test-module-dir }}
-      # 同一 run 内でテスト観点カタログを組むためだけに使うので保持は最短にする
+      # 同一 run 内でテストケースカタログを組むためだけに使うので保持は最短にする
       - name: Upload unit test results
         uses: actions/upload-artifact@v4
         with:
@@ -229,7 +229,7 @@ jobs:
           json-path: go-test-integration.json
           title: 結合テスト結果
           module-dir: ${{ inputs.module-dir }}
-      # 同一 run 内でテスト観点カタログを組むためだけに使うので保持は最短にする
+      # 同一 run 内でテストケースカタログを組むためだけに使うので保持は最短にする
       - name: Upload integration test results
         uses: actions/upload-artifact@v4
         with:

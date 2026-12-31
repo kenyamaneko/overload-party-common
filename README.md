@@ -35,9 +35,9 @@ overload-party-common は、全リポジトリを横断する共有リソース�
 | assets | ゲームアセットパイプライン（未公開著作物を含むため非公開） | Node.js |
 | [e2e](https://github.com/kenyamaneko/overload-party-e2e) | サービス横断の E2E テスト | TypeScript, Playwright |
 
-## テスト観点カタログ
+## テストケースカタログ
 
-各リポのテスト名から生成した、テスト済みの観点の一覧を[公開している](https://kenyamaneko.github.io/overload-party-common/)。
+各リポのテスト名から生成した、テスト済みの振る舞いの一覧を[公開している](https://kenyamaneko.github.io/overload-party-common/)。
 
 ## システム構成図
 
