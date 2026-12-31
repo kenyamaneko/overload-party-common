@@ -1,4 +1,4 @@
-"""リポジトリのテスト実行結果から、テスト観点カタログを生成する。
+"""リポジトリのテスト実行結果から、テストケースカタログを生成する。
 
 テストの命名規約 (keyandnotes-rules testing.md「テストの命名」) に従ったテスト名を、
 グループ (テスト対象の要素) とケース (シナリオ) の階層に復元し、Markdown または HTML で
@@ -28,7 +28,7 @@ Usage::
         --section '外から見た振る舞い:shop:go-json:results/shop.json:github.com/kenyamaneko/overload-party-shop/internal/handler' \\
         --section '内部の挙動:shop:go-json:results/shop.json:github.com/kenyamaneko/overload-party-shop/internal/repository' \\
         --subgroup '外から見た振る舞い:shop:API パッケージ:go-json:results/shop-api.json' \\
-        --format html --title "shop テスト観点カタログ" --commit "$SHA"
+        --format html --title "shop テストケースカタログ" --commit "$SHA"
 """
 
 from __future__ import annotations
@@ -63,7 +63,7 @@ SKIPPED_NOTE = "（skip 中のため未検証）"
 
 # テストの無い仕様はカタログに現れないため、「載っていない = 仕様がない」という誤読を防ぐ
 DISCLAIMER = (
-    "本カタログはこのリポジトリの自動テストのテスト名から生成した「テスト済みの観点」の一覧であり、"
+    "本カタログはこのリポジトリの自動テストのテスト名から生成した「テスト済みの振る舞い」の一覧であり、"
     "仕様の全量ではない。テストの無い仕様はここに現れない。"
 )
 
@@ -538,7 +538,7 @@ def append_group_markdown(lines: list[str], node: GroupNode, depth: int) -> None
 def render_markdown(
     sections: list[tuple[str, str, GroupNode]], commit: str | None, title: str
 ) -> str:
-    """テスト観点カタログを Markdown で描画する。
+    """テストケースカタログを Markdown で描画する。
 
     Args:
         sections: (カテゴリ, セクション名, グループ木) のリスト。
@@ -597,7 +597,7 @@ def append_group_html(parts: list[str], node: GroupNode) -> None:
 def render_html(
     sections: list[tuple[str, str, GroupNode]], commit: str | None, title: str
 ) -> str:
-    """テスト観点カタログを単一ファイルの HTML ページとして描画する。
+    """テストケースカタログを単一ファイルの HTML ページとして描画する。
 
     Args:
         sections: (カテゴリ, セクション名, グループ木) のリスト。
@@ -723,7 +723,7 @@ def main(argv: list[str] | None = None) -> None:
     Args:
         argv: コマンドライン引数。None なら sys.argv を使う。
     """
-    parser = argparse.ArgumentParser(description="テスト結果からテスト観点カタログを生成する")
+    parser = argparse.ArgumentParser(description="テスト結果からテストケースカタログを生成する")
     parser.add_argument(
         "--section",
         action="append",

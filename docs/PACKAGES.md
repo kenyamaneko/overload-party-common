@@ -25,7 +25,7 @@ scripts/
   skills/                          # Claude Code 用 skill
 .github/
   workflows/                       # validate / publish
-  actions/                         # publish / Cloudsmith 認証 / テスト観点カタログ用 composite action
+  actions/                         # publish / Cloudsmith 認証 / テストケースカタログ用 composite action
   scripts/                         # 上記 action / workflow のスクリプト
 docs/
   architecture/                    # システム設計ドキュメント
