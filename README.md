@@ -1,44 +1,28 @@
 # overload-party-common
 
-## Overload Party とは
+## 概要
 
-Overload Party は、クラウドインフラをテーマにした対戦型デジタルカードゲーム。2 人のプレイヤーがリアルタイムで対戦する。現在開発中である。
+Overload Party は、クラウドインフラをテーマにした対戦型デジタルカードゲーム。overload-party-common は、全リポジトリを横断する共有リソースの唯一の定義元。
 
-モバイルのクライアントと、複数サービスのバックエンドで構成される。
+## 技術スタック
 
-## このリポジトリの役割
-
-overload-party-common は、全リポジトリを横断する共有リソースの SSoT。
-
-- **ゲームに関する定数**を YAML で管理し、Go / C# / npm の各パッケージとして配信する
-- **システム全体に関するドキュメント**を一元管理する
-- **overload-party 共通で参照する Claude Code 開発ルール**を管理する
-
-## 関連リポジトリ
-
-| リポジトリ | 役割 | 技術 |
-|---|---|---|
-| [gateway](https://github.com/kenyamaneko/overload-party-gateway) | 認証・WS hub・各ドメインサービスへのパススルー・集約 API (クライアント単一入口) | Go, Gin, gorilla/websocket |
-| [account](https://github.com/kenyamaneko/overload-party-account) | ユーザー登録・設定・パスワードリセット | Go |
-| [matchmaking](https://github.com/kenyamaneko/overload-party-matchmaking) | マッチキュー管理・マッチロジック・バトル引き渡し | Go |
-| [shop](https://github.com/kenyamaneko/overload-party-shop) | 課金連携 (Apple / Google)・購入管理・Webhook 受信 | Go |
-| [scenario](https://github.com/kenyamaneko/overload-party-scenario) | シナリオ解放判定・シナリオファイル配信 | Go |
-| [card](https://github.com/kenyamaneko/overload-party-card) | カードマスターデータ管理・デッキバリデーション | Go |
-| [battle](https://github.com/kenyamaneko/overload-party-battle) | 対戦ゲームエンジン | C# / .NET |
-| [news](https://github.com/kenyamaneko/overload-party-news) | 収集記事の校閲・配信 | Go |
-| [support](https://github.com/kenyamaneko/overload-party-support) | お知らせ配信 | Go |
-| [client](https://github.com/kenyamaneko/overload-party-client) | モバイル / Web フロントエンド | React, TypeScript, Capacitor |
-| [infra](https://github.com/kenyamaneko/overload-party-infra) | Google Cloud リソース管理 | Terraform |
-| [ops](https://github.com/kenyamaneko/overload-party-ops) | DB マイグレーション・監視ジョブ | Python |
-| [analytics](https://github.com/kenyamaneko/overload-party-analytics) | Spanner → BigQuery エクスポート | Go |
-| [newsfeed](https://github.com/kenyamaneko/overload-party-newsfeed) | ニュース記事収集・要約 | Python |
-| assets | ゲームアセットパイプライン（未公開著作物を含むため非公開） | Node.js |
-| [e2e](https://github.com/kenyamaneko/overload-party-e2e) | サービス横断の E2E テスト | TypeScript, Playwright |
+| レイヤー | 技術 |
+|---|---|
+| スクリプト | Python |
+| ライブラリ | YAML, Go module, NuGet, npm |
+| インフラ | Cloudsmith |
+| CI/CD | GitHub Actions |
 
 ## テストケースカタログ
 
-各リポのテスト名から生成した、テスト済みの振る舞いの一覧を[公開している](https://kenyamaneko.github.io/overload-party-common/)。
+[テスト名から自動生成した、テスト済みの振る舞いの一覧](https://kenyamaneko.github.io/overload-party-common/)
 
-## システム構成図
+## アーキテクチャ
+
+### システム構成図
 
 ![overload-party システム構成図](docs/architecture/overload-party-architecture.png)
+
+## ライセンス
+
+[MIT License](LICENSE)
